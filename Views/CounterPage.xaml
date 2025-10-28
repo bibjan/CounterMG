@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ViewModels="clr-namespace:counter.ViewModels"
+             x:Class="counter.Views.CounterPage"
+             x:DataType="ViewModels:CounterViewModel">
+    <ContentPage.BindingContext>
+        <ViewModels:CounterViewModel></ViewModels:CounterViewModel>
+    </ContentPage.BindingContext>
+    <ContentPage.ToolbarItems>
+        
+        <ToolbarItem
+            Text="Nowy licznik"
+            Command="{Binding NewCounterCommand}"
+            IconImageSource="{FontImage Glyph='+', Size=22, Color=White}">
+        </ToolbarItem>
+
+    </ContentPage.ToolbarItems>
+    <CollectionView ItemsSource="{Binding Counters}">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="ViewModels:CounterItemViewModel">
+                <Border Stroke="DimGray"
+                    StrokeThickness="4"
+                    Padding="25"
+                    Margin="20"
+                    StrokeShape="RoundRectangle 40,40,40,40">
+                    <VerticalStackLayout>
+                        <Entry
+                        Text="{Binding Name, Mode=TwoWay}"
+                        FontAttributes="Bold"
+                        FontSize="40"
+                        HorizontalOptions="Center"
+                        BackgroundColor="Transparent"
+                        Margin="0"/>
+                        <Label 
+                        Text="{Binding Value}"
+                        FontAttributes="Bold"
+                        FontSize="40"
+                        Margin="20"
+                        HorizontalOptions="Center" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0"
+                                BackgroundColor="IndianRed"
+                                Text="-"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                Command="{Binding SubtractCommand}" />
+                            <Button Grid.Column="1"
+                                BackgroundColor="LawnGreen"
+                                Text="+"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                Command="{Binding AddCommand}" />
+                        </Grid>
+                        <Button
+                            Text="Zapisz"
+                            BackgroundColor="LightBlue"
+                            FontSize="20"
+                            Margin="20"
+                            Command="{Binding SaveRelayCommand}">
+                        </Button>
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+
+</ContentPage>
